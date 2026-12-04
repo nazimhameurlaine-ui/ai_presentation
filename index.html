@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inside the Mind of AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div id="prog"></div>
+  <main id="stage">
+
+    <section class="slide">
+      <canvas id="titleCv" class="abs extracted-style-50" ></canvas>
+      <div id="titleText">
+        <h1>Inside the Mind of AI</h1>
+        <p>How a computer turns your sentence into a prediction</p>
+      </div>
+      <div class="abs extracted-style-49" ><button
+          data-replay>↻ Replay</button><button id="startBtn">Start →</button></div>
+    </section>
+
+    <section class="slide">
+      <h2>Roadmap</h2>
+      <p class="def">The journey of a sentence through a language model.</p>
+      <div class="tools"><button data-replay>↻ Replay</button></div>
+      <svg id="roadSvg" class="abs extracted-style-48"  width="1280" height="520" viewBox="0 0 1280 520"></svg>
+      <div class="tag ill">Simplified. Click a stop to jump to its slide.</div>
+    </section>
+
+    <section class="slide">
+      <h2>Tokenization</h2>
+      <p class="def">Tokenization cuts text into small pieces, and each piece gets a number.</p>
+      <div class="tools"><button data-how>How it works</button><button data-replay>↻ Replay</button></div>
+      <div class="row extracted-style-47" >
+        <textarea id="tkText" dir="auto" maxlength="140" aria-label="Sentence to tokenize">AI can't read words, it reads
+          tokens!</textarea>
+        <button id="tkGo" class="sel">Tokenize</button><button id="tkReset">Reset</button>
+        <label>Speed <input type="range" id="tkSpeed" min="0.25" max="3" step="0.25" value="1"> <span
+            id="tkSpeedV">1×</span></label>
+      </div>
+      <div class="row extracted-style-46" ><button
+          data-ex="Unbelievably, internationalization is extraordinarily complicated.">Long words</button><button
+          data-ex="الذكاء الاصطناعي يقرأ النص على شكل رموز.">العربية</button><button
+          data-ex="Wait...  what?! 2026 $5 :)">Punctuation &amp; spaces</button><span id="tkMsg" class="extracted-style-45"></span></div>
+      <div id="tkArea"></div>
+      <div class="tag ill">Illustration: simplified splitting rules and made-up IDs. “·” means space.</div>
+    </section>
+
+    <section class="slide">
+      <h2>BPE: Byte Pair Encoding</h2>
+      <p class="def">BPE builds a vocabulary by repeatedly merging the most frequent pair of neighbouring symbols.</p>
+      <div class="tools"><button data-how>How it works</button><button data-replay>↻ Replay</button></div>
+      <div class="row extracted-style-16" ><button id="bpeNext" class="sel">Next Step →</button><span id="bpeMsg" class="extracted-style-44"></span></div>
+      <div id="bpeWords" class="abs glass extracted-style-43" >
+      </div>
+      <div class="abs glass extracted-style-42" >
+        <table>
+          <thead>
+            <tr>
+              <th>Pair</th>
+              <th>Count</th>
+            </tr>
+          </thead>
+          <tbody id="bpeTable"></tbody>
+        </table>
+      </div>
+      <div id="bpeVocab" class="abs mono extracted-style-41" ></div>
+      <div class="tag ill">Toy corpus. “_” marks the end of a word.</div>
+    </section>
+
+    <section class="slide">
+      <h2>Embeddings</h2>
+      <p class="def">An embedding is a list of numbers that places similar words close together.</p>
+      <div class="tools"><button data-how>How it works</button><button data-replay>↻ Replay</button></div>
+      <svg id="embSvg" class="abs glass extracted-style-33"  width="780" height="530"
+        viewBox="0 0 780 530"></svg>
+      <div class="abs glass extracted-style-40" >
+        <div class="extracted-style-39">Click two words.</div>
+        <div id="embOut" class="extracted-style-38"></div>
+        <div class="mono extracted-style-37" >cos θ = (a·b) / (‖a‖ ‖b‖)
+        </div>
+        <div class="tag extracted-style-36" >Illustration: made-up 2D vectors</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2>Attention</h2>
+      <p class="def">Attention lets each word decide which other words matter for understanding it.</p>
+      <div class="tools"><button data-how>How it works</button><button data-replay>↻ Replay</button></div>
+      <svg id="attSvg" class="abs extracted-style-35"  width="1200" height="430" viewBox="0 0 1200 430"></svg>
+      <div class="abs glass mono extracted-style-34"
+        >Attention(Q,K,V) =
+        softmax(QKᵀ / √d<sub>k</sub>) V</div>
+      <div class="tag ill">Illustration: made-up scores</div>
+    </section>
+
+    <section class="slide">
+      <h2>Neural Network</h2>
+      <p class="def">A neural network is layers of simple units whose connection weights are learned from errors.</p>
+      <div class="tools"><button data-how>How it works</button><button data-replay>↻ Replay</button></div>
+      <canvas id="nnCv" class="abs extracted-style-33" ></canvas>
+      <div id="nnOut" class="abs glass extracted-style-32"
+        ></div>
+      <div class="tag ill">Real math on a tiny network; made-up input and target</div>
+    </section>
+
+    <section class="slide">
+      <h2>Gradient Descent</h2>
+      <p class="def">Gradient descent lowers the error by taking small steps downhill.</p>
+      <div class="tools"><button data-how>How it works</button><button data-replay>↻ Replay</button></div>
+      <div class="row extracted-style-16" ><label>Learning rate η <input type="range" id="gdLr" min="0.01" max="1.1"
+            step="0.01" value="0.3"></label><b id="gdLrV" class="mono extracted-style-31" >0.30</b><button
+          data-lr="0.03">Slow</button><button data-lr="0.3">Good</button><button data-lr="1.05">Diverging</button></div>
+      <canvas id="gdCv" class="abs extracted-style-20" ></canvas>
+      <div id="gdOut" class="abs glass mono extracted-style-30"
+        ></div>
+      <div class="tag ill">Illustration: one weight, loss L(w) = w²</div>
+    </section>
+
+    <section class="slide">
+      <h2>Convolution</h2>
+      <p class="def">A convolution slides a small filter over an image to detect a pattern.</p>
+      <div class="tools"><button data-how>How it works</button><button data-replay>↻ Replay</button></div>
+      <div class="abs extracted-style-29" >
+        <p class="extracted-style-24">Input 6×6</p>
+        <div id="cvIn" class="grid extracted-style-28" ></div>
+      </div>
+      <div class="abs extracted-style-27" >
+        <p class="extracted-style-24">Filter 3×3</p>
+        <div id="cvF" class="grid extracted-style-26" ></div>
+      </div>
+      <div class="abs extracted-style-25" >
+        <p class="extracted-style-24">Output 4×4</p>
+        <div id="cvOut" class="grid extracted-style-23" ></div>
+      </div>
+      <div id="cvEq" class="abs glass mono extracted-style-22"
+        ></div>
+      <div class="tag ill">Tiny example: this filter finds vertical edges</div>
+    </section>
+
+    <section class="slide">
+      <h2>Overfitting &amp; Dropout</h2>
+      <p class="def">Overfitting is memorising the training data; dropout fights it by switching off random neurons
+        while training.</p>
+      <div class="tools"><button data-how>How it works</button><button data-replay>↻ Replay</button></div>
+      <div class="row extracted-style-21" ><button data-deg="1">Underfit (deg
+          1)</button><button data-deg="3">Good (deg 3)</button><button data-deg="9">Overfit (deg 9)</button></div>
+      <canvas id="ofCv" class="abs glass extracted-style-20" ></canvas>
+      <div id="ofOut" class="abs mono extracted-style-19" ></div>
+      <div class="row extracted-style-18" ><button id="drBtn" class="sel">Dropout:
+          ON</button><span id="drOut"></span></div>
+      <svg id="drSvg" class="abs glass extracted-style-17"  width="462" height="420"
+        viewBox="0 0 462 420"></svg>
+      <div class="tag ill">Illustration: synthetic data, real least-squares fits</div>
+    </section>
+
+    <section class="slide">
+      <h2>RAG</h2>
+      <p class="def">Retrieval-Augmented Generation finds relevant documents first, then answers using them.</p>
+      <div class="tools"><button data-how>How it works</button><button data-replay>↻ Replay</button></div>
+      <div class="row extracted-style-16"  id="ragQs"></div>
+      <div id="ragDocs"></div>
+      <div class="abs glass extracted-style-15" ><b class="extracted-style-14">PROMPT</b>
+        <div id="ragQ" class="extracted-style-13"></div>
+      </div>
+      <div class="abs glass extracted-style-12" ><b class="extracted-style-11">ANSWER</b>
+        <div id="ragA" class="extracted-style-10"></div>
+      </div>
+      <div class="tag ill">Illustration: invented documents, word-overlap search, scripted answers</div>
+    </section>
+
+    <section class="slide">
+      <h2>The Full Pipeline</h2>
+      <p class="def">A language model repeats this: read tokens, mix context, predict the next token.</p>
+      <div class="tools"><button data-how>How it works</button><button data-replay>↻ Replay</button></div>
+      <div class="stg glass extracted-style-9" ><b>1 · Text</b>
+        <div id="f0" class="row extracted-style-8" ></div>
+      </div>
+      <div class="stg glass extracted-style-7" ><b>2 · Tokens</b>
+        <div id="f1" class="row"></div>
+      </div>
+      <div class="stg glass extracted-style-6" ><b>3 · Embeddings</b>
+        <div id="f2" class="row"></div>
+      </div>
+      <div class="stg glass extracted-style-5" ><b>4 · Attention</b><svg id="f3" width="650" height="80"></svg></div>
+      <div class="stg glass extracted-style-4" ><b>5 · Network</b><svg id="f4" width="650" height="80"></svg></div>
+      <div class="abs glass extracted-style-3" ><b class="extracted-style-2">6 · Next-word probability</b>
+        <div id="f5"></div>
+      </div>
+      <div class="tag ill">Illustration: made-up vectors and probabilities</div>
+    </section>
+  </main>
+
+  <nav id="bar">
+    <button id="prev" aria-label="Previous slide">← Prev</button><span id="count"></span><button id="next"
+      aria-label="Next slide">Next →</button>
+    <button id="notesBtn">Notes (N)</button><button id="fsBtn">Fullscreen (F)</button>
+  </nav>
+  <aside id="notes" class="glass"></aside>
+  <div id="modal">
+    <div id="box" class="glass">
+      <h3 id="mTitle"></h3>
+      <ol id="mList"></ol><button id="mClose">Close (Esc)</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
